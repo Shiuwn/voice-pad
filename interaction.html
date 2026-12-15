@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声键 · 交互演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0ed;color:#202924;font:16px system-ui}main{display:flex;gap:5vw;align-items:center;justify-content:center;flex-wrap:wrap;padding:5vh 12px}section{width:min(360px,100%);background:#182320;color:white;border-radius:34px;padding:24px;box-shadow:0 18px 40px #16201a18}header{display:flex;justify-content:space-between;align-items:center}small{color:#8fb3a6}button,input,textarea{font:inherit;border:0;border-radius:15px;padding:14px;cursor:pointer}button{background:#31423f;color:white}button:active{transform:scale(.97)}#mic{background:#a2f2c9;color:#15392d;width:100%;height:174px;font-size:23px;font-weight:bold;touch-action:none;user-select:none}#mic.live{background:#ffb695}#status{min-height:53px;font-size:14px;color:#c9d6cf}#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#keys button{padding:18px 2px;overflow-wrap:anywhere}button small{display:block;margin-top:7px;font-size:12px}article{width:min(460px,100%)}aside,dialog{background:white;padding:24px;border-radius:22px;border:0}textarea,input{width:100%;background:#eff3f1;margin:10px 0}textarea{height:130px;cursor:text}p{line-height:1.65}dialog{width:min(340px,94%)}dialog::backdrop{background:#0007}#switch{font-size:13px}#trace{color:#48665c;font-size:14px}h2{margin:12px 0}
+</style>
+<main><section><header><b>● 我的 Mac</b><button id="edit">编辑按键</button></header><p id="target">当前目标 · Codex</p><button id="mic">▂ ▅ ▇ ▃ ▆ ▂<br>按住说话</button><p id="status">松开填入，点「发送」才会提交。</p><div id="keys"></div></section>
+<article><small style="color:#48665c">声键 / 安卓 + Mac · 交互演示</small><h2>模拟 Mac 输入框</h2><aside><header><b id="app">Codex</b><button id="switch">切换窗口</button></header><textarea placeholder="按住左侧语音键，再松开" id="field"></textarea><div id="trace">等待输入</div></aside><p>试试按住语音键，松开后立即切换窗口。也可以点「编辑按键」修改名称和组合键。</p><small style="color:#48665c">使用示例转写，快捷键仅在本页模拟。不会录音或控制电脑。</small></article></main>
+<dialog><form><b>编辑按键</b><input required maxlength="10" aria-label="名称"><input required placeholder="例如 ⌘+K" aria-label="快捷键"><button type="button" id="cancel">取消</button> <button>保存</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s),mic=$('#mic'),field=$('#field'),dlg=$('dialog'),keys=[['撤销','⌘Z'],['换行','⇧Enter'],['发送','Enter'],['取消','Esc'],['新会话','⌘N'],['粘贴','⌘V']],drafts=['',''],apps=['Codex','备忘录']
+let editing=false,index,current=0,epoch=0,recording=false,started,busy=false,pending='',undo=''
+function info(s){$('#status').textContent=s}
+function render(){$('#keys').replaceChildren(...keys.map(([name,key],i)=>{let b=document.createElement('button'),s=document.createElement('small');b.textContent=name;s.textContent=key;b.append(s);b.onclick=()=>{if(editing){index=i;dlg.showModal();$('form')[0].value=name;$('form')[1].value=key;return}
+$('#trace').textContent='模拟按键 · '+key
+if(key==='Enter'&&field.value){$('#trace').textContent='已模拟发送 · '+field.value;field.value='';undo=''}
+if(key==='⇧Enter')insert('\n')
+if(key==='⌘Z')field.value=undo
+};return b}))}
+function insert(t){undo=field.value;field.setRangeText(t,field.selectionStart,field.selectionEnd,'end')}
+$('#edit').onclick=()=>{editing=!editing;$('#edit').textContent=editing?'完成':'编辑按键';info(editing?'点下方任意按键修改映射':'已退出编辑')}
+$('#cancel').onclick=()=>dlg.close()
+$('form').onsubmit=e=>{e.preventDefault();keys[index]=[$('form')[0].value,$('form')[1].value];dlg.close();render()}
+$('#switch').onclick=()=>{drafts[current]=field.value;current=1-current;epoch++;if(pending)mic.textContent='点此填入 '+apps[current];field.value=drafts[current];$('#app').textContent=apps[current];$('#target').textContent='当前目标 · '+apps[current];$('#trace').textContent='已切换窗口'}
+mic.oncontextmenu=e=>e.preventDefault()
+mic.onpointerdown=e=>{if(busy||editing||recording)return;if(pending){insert(pending);pending='';mic.textContent='按住说话';info('已填入当前窗口');return}mic.setPointerCapture(e.pointerId);recording=true;started=epoch;mic.classList.add('live');mic.textContent='正在听 · 松开填入'}
+mic.onpointercancel=()=>{recording=false;mic.classList.remove('live');mic.textContent='按住说话'}
+mic.onpointerup=()=>{if(!recording)return;recording=false;busy=true;mic.classList.remove('live');mic.textContent='转写中…';setTimeout(()=>{busy=false;let t='帮我检查这次改动，先列出风险。';if(epoch!==started){pending=t;info('窗口已变化，已暂停。待填入「'+t+'」');mic.textContent='点此填入 '+apps[current];return}insert(t);mic.textContent='按住说话';info('已填入 '+apps[current]+'，等待确认')},1500)}
+render()
+</script></html>

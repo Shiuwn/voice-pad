@@ -1,0 +1,3 @@
+ZXing core 3.5.3, Copyright ZXing authors. Apache License 2.0. https://github.com/zxing/zxing
+Vosk Android 0.3.47 and vosk-model-small-cn-0.22, Alpha Cephei, Apache 2.0. https://alphacephei.com/vosk/
+Java Native Access 5.14.0, JNA authors, Apache 2.0. https://github.com/java-native-access/jna
