@@ -10,6 +10,19 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 class Link {
     final String host;
+    boolean audio;
+    final Inet6Address local6;
+    String transport="IPv4";
+    static volatile boolean prefer6;
+    String attempts="";
+    static Inet6Address parse6(String raw){
+        if(!raw.matches("(?i)fe80:[0-9a-f:]{2,34}"))throw new IllegalArgumentException();
+        try{
+            InetAddress a=InetAddress.getByName(raw);
+            if(a instanceof Inet6Address && a.isLinkLocalAddress())return (Inet6Address)a;
+        }catch(UnknownHostException ignored){}
+        throw new IllegalArgumentException();
+    }
     String stage="连接";
     String diagnosis(Exception e){
         String reason;
@@ -19,21 +32,39 @@ class Link {
         else if(e instanceof EOFException && stage.equals("认证")) reason="认证中断，请重新扫码";
         else if(e instanceof SecurityException) reason="请允许声键访问局域网";
         else reason=stage+"失败 · "+e.getClass().getSimpleName();
-        return "○  "+host+" · "+reason;
+        return "○  "+host+" · "+attempts+transport+" "+reason;
     }
     private final SecretKeySpec key;
     Link(String pair) {
         String[] f=pair.split("[|]",-1);
-        if(f.length!=2 || !f[0].matches("[0-9]{1,3}(\\.[0-9]{1,3}){3}")) throw new IllegalArgumentException();
+        if((f.length!=2 && f.length!=3) || !f[0].matches("[0-9]{1,3}(\\.[0-9]{1,3}){3}")) throw new IllegalArgumentException();
         host=f[0];
+        for(String field:host.split("[.]"))if(Integer.parseInt(field)>255)throw new IllegalArgumentException();
+        local6=f.length==3?parse6(f[2]):null;
         byte[] bytes=Base64.getDecoder().decode(f[1]);
         if(bytes.length!=32) throw new IllegalArgumentException();
         key=new SecretKeySpec(bytes,"AES");
     }
     String send(String json,int port)throws Exception {
-        try(Socket s=new Socket()){
-            stage="连接";
-            s.connect(new InetSocketAddress(host,port),2000);
+        return send(json,port,null,null);
+    }
+    String send(String json,int port,javax.net.SocketFactory wifi,NetworkInterface iface)throws Exception{
+        boolean first6=prefer6 && local6!=null && iface!=null;
+        try{
+            return exchange(json,port,wifi,iface,first6);
+        }catch(IOException ex){
+            // Never repeat a command once the request might have been sent.
+            if(local6==null || iface==null || !(stage.equals("连接")||stage.equals("等待 Mac 响应")))throw ex;
+            attempts=transport+(ex instanceof SocketTimeoutException?" 超时，":" 不通，");
+            return exchange(json,port,wifi,iface,!first6);
+        }
+    }
+    String exchange(String json,int port,javax.net.SocketFactory wifi,NetworkInterface iface,boolean v6)throws Exception{
+        stage="连接";
+        transport=v6?"IPv6":"IPv4";
+        InetAddress target=v6?Inet6Address.getByAddress(null,local6.getAddress(),iface.getIndex()):InetAddress.getByName(host);
+        try(Socket s=wifi==null?new Socket(Proxy.NO_PROXY):wifi.createSocket()){
+            s.connect(new InetSocketAddress(target,port),2000);
             s.setSoTimeout(3500);
             DataInputStream in=new DataInputStream(s.getInputStream());
             DataOutputStream out=new DataOutputStream(s.getOutputStream());
@@ -47,14 +78,16 @@ class Link {
             cipher.updateAAD(challenge);cipher.updateAAD(new byte[]{0});
             byte[] body=cipher.doFinal(json.getBytes(UTF_8));
             out.writeInt(body.length+12);out.write(iv);out.write(body);out.flush();
-            stage="认证";
+            stage="认证";if(audio)s.setSoTimeout(240000);
             int size=in.readInt();
             if(size<28 || size>65536) throw new IOException();
             body=new byte[size-12];in.readFully(iv);in.readFully(body);
             stage="解密";
             cipher.init(Cipher.DECRYPT_MODE,key,new GCMParameterSpec(128,iv));
             cipher.updateAAD(challenge);cipher.updateAAD(new byte[]{1});
-            return new String(cipher.doFinal(body),UTF_8);
+            String reply=new String(cipher.doFinal(body),UTF_8);
+            prefer6=v6;
+            return reply;
         }
     }
 }
