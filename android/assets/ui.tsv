@@ -1,0 +1,164 @@
+Undo	元に戻す	실행 취소	Deshacer	Desfazer	Annuler	Rückgängig	Отменить
+New line	改行	줄 바꿈	Salto de línea	Nova linha	À la ligne	Neue Zeile	Новая строка
+Send	送信	보내기	Enviar	Enviar	Envoyer	Senden	Отправить
+Cancel	キャンセル	취소	Cancelar	Cancelar	Annuler	Abbrechen	Отмена
+New chat	新規チャット	새 채팅	Nuevo chat	Novo chat	Nouveau chat	Neuer Chat	Новый чат
+Paste	貼り付け	붙여넣기	Pegar	Colar	Coller	Einfügen	Вставить
+Switch apps	アプリ切替	앱 전환	Cambiar app	Trocar app	Changer d’app	App wechseln	Смена окон
+Continue	続行	계속	Continuar	Continuar	Continuer	Weiter	Продолжить
+text:Continue, then verify the result.	text:続行して結果を確認してください。	text:계속 진행하고 결과를 확인해 주세요.	text:Continúa y verifica el resultado.	text:Continue e verifique o resultado.	text:Continue et vérifie le résultat.	text:Fahre fort und prüfe das Ergebnis.	text:Продолжи и проверь результат.
+Select all	すべて選択	모두 선택	Elegir todo	Marcar tudo	Tout choisir	Alles wählen	Выбрать всё
+Vosk Small · Offline Chinese	Vosk Small · 中国語オフライン	Vosk Small · 중국어 오프라인	Vosk Small · Chino sin conexión	Vosk Small · Chinês offline	Vosk Small · Chinois hors ligne	Vosk Small · Chinesisch offline	Vosk Small · Китайский офлайн
+System dictation	システム音声入力	시스템 받아쓰기	Dictado del sistema	Ditado do sistema	Dictée système	Systemdiktat	Диктовка ОС
+WhisperKit · Offline on Mac	WhisperKit · Mac でオフライン	WhisperKit · Mac 오프라인	WhisperKit · Sin conexión en Mac	WhisperKit · Offline no Mac	WhisperKit · Hors ligne sur Mac	WhisperKit · Offline auf dem Mac	WhisperKit · Офлайн на Mac
+Less	閉じる	접기	Menos	Menos	Moins	Weniger	Свернуть
+More	もっと見る	더보기	Más	Mais	Plus	Mehr	Ещё
+Pair computer	PC とペアリング	PC 연결	Vincular PC	Parear PC	Associer le PC	PC koppeln	Сопрячь ПК
+Manage	管理	관리	Gestionar	Gerenciar	Gérer	Verwalten	Настроить
+Pair again	再ペアリング	다시 연결	Revincular	Parear de novo	Réassocier	Neu koppeln	Заново
+Pairing changed. Using offline Chinese. Select desktop transcription again in Settings.	接続先が変わり、中国語のオフライン認識に切り替えました。PC 文字起こしは設定で再選択してください。	페어링이 바뀌어 중국어 오프라인 모드로 전환했습니다. 설정에서 PC 전사를 다시 선택하세요.	Se cambió de equipo. Se usa chino sin conexión. Vuelve a elegir la transcripción en PC en Ajustes.	Novo pareamento. Chinês offline ativo. Escolha a transcrição no PC de novo nos ajustes.	Nouvel appareil. Chinois hors ligne activé. Resélectionnez la transcription sur ordinateur dans les réglages.	Neuer PC. Chinesisch offline aktiv. PC-Transkription in den Einstellungen neu wählen.	Новый ПК. Включён китайский офлайн. Снова выберите распознавание на ПК в настройках.
+Pairing changed. Auto-send is now off.	接続先が変わり、自動送信をオフにしました。	페어링이 바뀌어 자동 전송을 껐습니다.	Nuevo equipo. Envío automático desactivado.	Novo pareamento. Envio automático desativado.	Nouvel appareil. Envoi automatique désactivé.	Neuer PC. Automatisches Senden deaktiviert.	ПК изменён. Автоотправка отключена.
+Connect a computer first	先に PC を接続してください	먼저 PC를 연결하세요	Primero conecta un equipo	Conecte um computador primeiro	Connectez un ordinateur	Zuerst PC verbinden	Сначала подключите ПК
+Update the Windows receiver to use Whisper	Whisper には Windows 受信アプリの更新が必要です	Whisper를 사용하려면 Windows 수신기를 업데이트하세요	Actualiza el receptor de Windows para usar Whisper	Atualize o receptor do Windows para usar o Whisper	Mettez à jour le récepteur Windows pour Whisper	Für Whisper den Windows-Empfänger aktualisieren	Для Whisper обновите приёмник Windows
+Model ready	モデル準備完了	모델 준비 완료	Modelo listo	Modelo pronto	Modèle prêt	Modell bereit	Модель готова
+Choose and download a Whisper model in the Windows receiver window	Windows の受信画面で Whisper モデルを選択しダウンロードしてください	Windows 수신기에서 Whisper 모델을 선택하고 다운로드하세요	Elige y descarga un modelo Whisper en el receptor de Windows	Escolha e baixe um modelo Whisper no receptor do Windows	Choisissez et téléchargez un modèle Whisper dans le récepteur Windows	Im Windows-Empfänger ein Whisper-Modell wählen und laden	В приёмнике Windows выберите и скачайте модель Whisper
+Download the WhisperKit model from the Mac menu	Mac のメニューから WhisperKit モデルをダウンロードしてください	Mac 메뉴에서 WhisperKit 모델을 다운로드하세요	Descarga el modelo WhisperKit desde el menú del Mac	Baixe o modelo WhisperKit no menu do Mac	Téléchargez le modèle WhisperKit depuis le menu du Mac	WhisperKit-Modell im Mac-Menü laden	Скачайте модель WhisperKit из меню Mac
+Custom vocabulary	ユーザー辞書	사용자 어휘	Vocabulario propio	Vocabulário pessoal	Vocabulaire personnel	Wörterliste	Словарь
+Clear	消去	지우기	Borrar	Limpar	Effacer	Leeren	Очистить
+One term per line. Saved on this phone. Only desktop transcription sends terms with encrypted audio to the paired computer. They guide recognition without replacing text.	1 行に 1 語。スマホに保存し、PC 文字起こし時のみ録音と一緒に暗号化してペアリング先に送ります。認識のヒントであり、文字は置換しません。	한 줄에 한 단어씩 휴대폰에 저장합니다. PC 전사 시에만 녹음과 함께 암호화하여 연결된 PC로 보냅니다. 인식 힌트이며 문구를 바꾸지 않습니다.	Un término por línea, guardado en el móvil. Solo se envía cifrado con el audio al equipo vinculado al transcribir allí. Orienta el reconocimiento sin sustituir texto.	Um termo por linha, salvo no celular. Só é enviado criptografado com o áudio ao PC pareado ao transcrever nele. Orienta o reconhecimento sem substituir texto.	Un terme par ligne, enregistré sur le téléphone. Envoi chiffré avec l’audio uniquement pour la transcription sur l’ordinateur associé. Guide la reconnaissance sans remplacer le texte.	Ein Begriff pro Zeile, lokal gespeichert. Nur für die PC-Transkription verschlüsselt mit dem Ton an den gekoppelten PC gesendet. Hilft bei der Erkennung ohne Textersetzung.	По термину на строку. Хранятся на телефоне. Только при распознавании на сопряжённом ПК передаются с аудио в шифрованном виде. Подсказывают слова без автозамены.
+ bytes	 バイト	 바이트	 bytes	 bytes	 octets	 Byte	 байт
+Remove <| or control characters.	制御文字または <| を削除してください。	제어 문자나 <| 기호를 삭제하세요.	Quita <| y los caracteres de control.	Remova <| e caracteres de controle.	Retirez <| et les caractères de contrôle.	<| und Steuerzeichen entfernen.	Удалите <| и управляющие символы.
+Shorten the vocabulary.	語数を減らしてください。	단어 수를 줄이세요.	Reduce el vocabulario.	Reduza o vocabulário.	Réduisez la liste.	Liste kürzen.	Сократите словарь.
+Dictation	音声入力	받아쓰기	Dictado	Ditado	Dictée	Diktat	Диктовка
+Whisper · Offline on Windows	Whisper · Windows でオフライン	Whisper · Windows 오프라인	Whisper · Sin conexión en Windows	Whisper · Offline no Windows	Whisper · Hors ligne sur Windows	Whisper · Offline unter Windows	Whisper · Офлайн на Windows
+Dictation language (system and desktop)	音声入力の言語（システムと PC）	받아쓰기 언어(시스템 및 PC)	Idioma de dictado (sistema y PC)	Idioma do ditado (sistema e PC)	Langue de dictée (système et PC)	Diktiersprache (System und PC)	Язык диктовки (ОС и ПК)
+Auto-send on release (Enter)	離すと自動送信（Enter）	놓으면 자동 전송(Enter)	Enviar al soltar (Enter)	Enviar ao soltar (Enter)	Envoyer au relâchement (Entrée)	Beim Loslassen senden (Enter)	Отправлять при отпускании (Enter)
+Enter may run commands in a terminal.	端末では Enter でコマンドが実行される場合があります。	터미널에서 Enter는 명령을 실행할 수 있습니다.	Enter puede ejecutar comandos en la terminal.	Enter pode executar comandos no terminal.	Entrée peut exécuter des commandes dans un terminal.	Enter kann im Terminal Befehle ausführen.	В терминале Enter может выполнить команду.
+Send button position	送信ボタンの位置	전송 버튼 위치	Posición de Enviar	Posição de Enviar	Position du bouton d’envoi	Position der Sendetaste	Положение кнопки отправки
+Left	左	왼쪽	Izquierda	Esquerda	Gauche	Links	Слева
+Right	右	오른쪽	Derecha	Direita	Droite	Rechts	Справа
+Tap to start and stop recording	タップで録音を開始・停止	탭하여 녹음 시작 및 중지	Tocar para iniciar y parar la grabación	Tocar para iniciar e parar a gravação	Toucher pour lancer et arrêter l’enregistrement	Tippen zum Starten und Stoppen	Запускать и останавливать запись касанием
+Switch shortcuts by desktop app	PC アプリごとにキーを切替	PC 앱별로 단축키 전환	Atajos por aplicación de escritorio	Atalhos por aplicativo no PC	Raccourcis par application sur le PC	Tasten je nach PC-App wechseln	Свои клавиши для каждого приложения ПК
+Keep screen on	画面を常にオン	화면 켜짐 유지	Mantener pantalla activa	Manter a tela ligada	Garder l’écran allumé	Display aktiv lassen	Не выключать экран
+Uses the built-in Chinese model.	内蔵の中国語モデルを使用します。	내장 중국어 모델을 사용합니다.	Usa el modelo chino integrado.	Usa o modelo chinês integrado.	Utilise le modèle chinois intégré.	Verwendet das integrierte chinesische Modell.	Используется встроенная модель китайского языка.
+System dictation may use the network.	システム音声入力はネットに接続する場合があります。	시스템 받아쓰기는 인터넷을 사용할 수 있습니다.	El dictado del sistema puede usar Internet.	O ditado do sistema pode usar a internet.	La dictée système peut accéder à Internet.	Das Systemdiktat nutzt ggf. das Internet.	Диктовка ОС может использовать интернет.
+. Audio is encrypted and sent to the paired computer for offline transcription.	。録音は暗号化してペアリング先の PC に送り、オフラインで文字起こしします。	. 녹음은 암호화되어 페어링된 PC에서 오프라인으로 전사됩니다.	. El audio se envía cifrado al equipo vinculado para transcribir sin conexión.	. O áudio é enviado criptografado ao PC pareado para transcrição offline.	. L’audio est envoyé chiffré à l’ordinateur associé pour transcription hors ligne.	. Die Aufnahme wird verschlüsselt zur Offline-Transkription an den gekoppelten PC gesendet.	. Аудио передаётся на сопряжённый ПК в шифрованном виде для распознавания офлайн.
+Settings	設定	설정	Ajustes	Ajustes	Réglages	Einstellungen	Настройки
+Done	完了	완료	Listo	Pronto	OK	Fertig	Готово
+System	システム	시스템	Sistema	Sistema	Système	System	Система
+Disconnected · Transcript stays in draft	未接続 · 下書きに保存	연결 안 됨 · 초안에 저장	Sin conexión · Se guarda en borrador	Desconectado · Salvo no rascunho	Hors ligne · Texte dans le brouillon	Getrennt · Text bleibt im Entwurf	Нет связи · Текст в черновике
+Enter on release	離すと Enter	놓으면 Enter	Enter al soltar	Enter ao soltar	Entrée au relâchement	Enter beim Loslassen	Enter при отпускании
+Insert, then send manually	自動入力、手動送信	자동 입력 후 직접 전송	Inserción automática, envío manual	Inserção automática, envio manual	Insertion auto, envoi manuel	Automatisch einfügen, manuell senden	Автовставка, ручная отправка
+Disconnected	未接続	연결 안 됨	Sin conexión	Desconectado	Déconnecté	Getrennt	Нет связи
+Connecting…	接続中…	연결 중…	Conectando…	Conectando…	Connexion…	Verbinden…	Подключение…
+Edit	編集	편집	Editar	Editar	Modifier	Bearbeiten	Изменить
+Draft	下書き	초안	Borrador	Rascunho	Brouillon	Entwurf	Черновик
+Clear current draft?	下書きを消去しますか？	초안을 지울까요?	¿Borrar el borrador?	Limpar o rascunho?	Effacer le brouillon ?	Entwurf leeren?	Очистить черновик?
+Dictate or type here	音声または手入力	말하거나 입력하세요	Dicta o escribe aquí	Fale ou digite aqui	Dictez ou écrivez ici	Diktieren oder tippen	Говорите или введите текст
+Voice draft	音声の下書き	음성 초안	Borrador de voz	Rascunho de voz	Brouillon vocal	Sprachentwurf	Голосовой черновик
+Keyboard voice	キーボード音声	키보드 음성	Voz del teclado	Voz do teclado	Micro clavier	Tastaturmikro	Микрофон клавиатуры
+Insert	挿入	삽입	Insertar	Inserir	Insérer	Einfügen	Вставить
+Empty draft	下書きは空です	초안이 비어 있습니다	Borrador vacío	Rascunho vazio	Brouillon vide	Entwurf leer	Черновик пуст
+Cancel recording	録音を中止	녹음 취소	Cancelar audio	Cancelar áudio	Annuler l’audio	Abbrechen	Отменить
+Send Enter to computer	PC に Enter を送信	PC에 Enter 전송	Enviar Enter al PC	Enviar Enter ao PC	Envoyer Entrée au PC	Enter an PC senden	Отправить Enter на ПК
+Hold to talk · Release to send	長押しで話し、離して送信	길게 눌러 말하고 놓아서 전송	Mantén para hablar y suelta para enviar	Segure para falar e solte para enviar	Maintenir pour parler, relâcher pour envoyer	Halten zum Sprechen, loslassen zum Senden	Удерживайте для записи, отпустите для отправки
+Hold to talk	長押しで話す	길게 눌러 말하기	Mantén para hablar	Segure para falar	Maintenir pour parler	Zum Sprechen halten	Удерживайте и говорите
+Tap to talk	タップして話す	탭하여 말하기	Toca para hablar	Toque para falar	Toucher pour parler	Zum Sprechen tippen	Нажмите и говорите
+Edit key	キーを編集	키 편집	Editar tecla	Editar tecla	Modifier	Taste ändern	Правка
+Shortcuts	ショートカット	단축키	Atajos	Atalhos	Raccourcis	Kürzel	Клавиши
+ shortcuts	 のキー	 단축키	 · Atajos	 · Atalhos	 · Raccourcis	 · Kürzel	 · Клавиши
+Phrase	定型文	문구	Frase	Frase	Phrase	Text	Фраза
+Key name and action	キー名と操作	키 이름과 동작	Nombre y acción	Nome e ação	Nom et action	Name und Aktion	Название и действие
+Try Cmd+Shift+P, Enter, Esc, Left, Alt+Tab or text:Continue	例：Cmd+Shift+P、Enter、Alt+Tab、text:続行	예: Cmd+Shift+P, Enter, Alt+Tab, text:계속	Ej. Cmd+Shift+P, Enter, Alt+Tab o text:Continuar	Ex. Cmd+Shift+P, Enter, Alt+Tab ou text:Continuar	Ex. Cmd+Shift+P, Entrée (Enter), Alt+Tab ou text:Continuer	Z. B. Cmd+Shift+P, Enter, Alt+Tab oder text:Weiter	Например Cmd+Shift+P, Enter, Alt+Tab или text:Продолжить
+Save	保存	저장	Guardar	Salvar	Enregistrer	Speichern	Сохранить
+Invalid name or shortcut	名前またはキーが無効です	이름 또는 단축키가 잘못되었습니다	Nombre o atajo inválido	Nome ou atalho inválido	Nom ou raccourci incorrect	Name oder Kürzel ungültig	Неверное название или клавиша
+Reset	初期化	초기화	Restablecer	Redefinir	Réinitialiser	Standard	Сброс
+Invalid pairing. Scan again.	再スキャンしてください。	다시 스캔하세요.	Vuelve a escanear.	Escaneie de novo.	Scannez à nouveau.	Erneut scannen.	Сканируйте снова.
+Connected ·	接続済み ·	연결됨 ·	Conectado ·	Conectado ·	Connecté ·	Verbunden ·	Подключено ·
+Finish recording or wait for the current action.	録音または操作を終了してください。	녹음 또는 작업을 마치세요.	Termina la grabación o espera.	Finalize a gravação ou aguarde.	Terminez l’enregistrement ou patientez.	Aufnahme beenden oder warten.	Завершите запись или подождите.
+Sending…	送信中…	전송 중…	Enviando…	Enviando…	Envoi…	Senden…	Отправка…
+No confirmation. Check computer before retrying.	応答なし。再試行前に PC を確認してください。	응답 없음. 다시 시도하기 전에 PC를 확인하세요.	Sin respuesta. Revisa el PC antes de reintentar.	Sem resposta. Confira o PC antes de tentar de novo.	Pas de réponse. Vérifiez le PC avant de réessayer.	Keine Antwort. Vor erneutem Versuch PC prüfen.	Нет ответа. Проверьте ПК перед повтором.
+Inserted and sent ·	入力して送信済み ·	입력 및 전송 완료 ·	Insertado y enviado ·	Inserido e enviado ·	Inséré et envoyé ·	Eingefügt und gesendet ·	Вставлено и отправлено ·
+Inserted into	入力先：	입력 위치:	Insertado en	Inserido em	Inséré dans	Eingefügt in	Вставлено в
+Key sent ·	送信キー ·	전송된 키 ·	Tecla enviada ·	Tecla enviada ·	Touche envoyée ·	Taste gesendet ·	Отправлена клавиша ·
+Auto-send cancelled	自動送信を中止	자동 전송 취소	Envío automático cancelado	Envio automático cancelado	Envoi auto annulé	Automatisches Senden abgebrochen	Автоотправка отменена
+Recording cancelled	録音を中止しました	녹음 취소됨	Grabación cancelada	Gravação cancelada	Enregistrement annulé	Aufnahme abgebrochen	Запись отменена
+Recognizing…	認識中…	인식 중…	Reconociendo…	Reconhecendo…	Reconnaissance…	Erkennung…	Распознавание…
+Use the keyboard microphone, then tap Insert.	キーボードのマイクで話し、「挿入」をタップしてください。	키보드 마이크를 사용한 후 삽입을 누르세요.	Usa el micro del teclado y toca Insertar.	Use o microfone do teclado e toque em Inserir.	Utilisez le micro du clavier, puis touchez Insérer.	Tastaturmikro nutzen, dann auf Einfügen tippen.	Используйте микрофон клавиатуры и нажмите «Вставить».
+Your words will appear in drafts	音声は下書きに入ります	받아쓴 내용이 초안에 표시됩니다	El texto irá al borrador	O texto irá para o rascunho	Le texte ira dans le brouillon	Der Text landet im Entwurf	Текст появится в черновике
+No system dictation. Use the keyboard microphone.	音声入力不可。キーボードのマイクをお試しください。	받아쓰기 불가. 키보드 마이크를 사용하세요.	Sin dictado. Usa el micro del teclado.	Sem ditado. Use o microfone do teclado.	Dictée indisponible. Utilisez le micro du clavier.	Kein Diktat. Tastaturmikro nutzen.	Диктовка недоступна. Используйте микрофон клавиатуры.
+No transcript. Try keyboard dictation.	結果なし。キーボード音声をお試しください。	결과 없음. 키보드 음성을 사용하세요.	Sin texto. Prueba la voz del teclado.	Sem texto. Tente a voz do teclado.	Aucun texte. Essayez le micro du clavier.	Kein Text. Tastaturmikro versuchen.	Нет текста. Попробуйте микрофон клавиатуры.
+Draft saved. Review and tap Insert.	下書きを確認して挿入してください。	초안을 확인하고 삽입을 누르세요.	Revisa el borrador y toca Insertar.	Revise o rascunho e toque em Inserir.	Vérifiez le brouillon et touchez Insérer.	Entwurf prüfen und auf Einfügen tippen.	Проверьте черновик и нажмите «Вставить».
+Network error. Try keyboard dictation.	通信エラー。キーボード音声をお試しください。	네트워크 오류. 키보드 음성을 사용하세요.	Error de red. Usa la voz del teclado.	Erro de rede. Use a voz do teclado.	Erreur réseau. Essayez le micro du clavier.	Netzfehler. Tastaturmikro versuchen.	Ошибка сети. Попробуйте микрофон клавиатуры.
+Recording failed. Check microphone availability.	録音失敗。マイクを確認してください。	녹음 실패. 마이크를 확인하세요.	Error al grabar. Revisa el micrófono.	Falha ao gravar. Confira o microfone.	Échec de l’enregistrement. Vérifiez le micro.	Aufnahmefehler. Mikro prüfen.	Ошибка записи. Проверьте микрофон.
+Speech unavailable. Try keyboard dictation.	音声認識不可。キーボード音声をお試しください。	음성 인식 불가. 키보드 음성을 사용하세요.	Sin reconocimiento. Usa la voz del teclado.	Sem reconhecimento. Use a voz do teclado.	Reconnaissance indisponible. Essayez le micro du clavier.	Keine Erkennung. Tastaturmikro versuchen.	Распознавание недоступно. Попробуйте микрофон клавиатуры.
+Speech error. Try system dictation.	認識エラー。システム音声入力をお試しください。	인식 오류. 시스템 받아쓰기를 사용하세요.	Error de voz. Prueba el dictado del sistema.	Erro de voz. Tente o ditado do sistema.	Erreur vocale. Essayez la dictée système.	Sprachfehler. Systemdiktat versuchen.	Ошибка речи. Попробуйте диктовку ОС.
+Wait until the microphone is ready.	マイクの準備をお待ちください。	마이크가 준비될 때까지 기다리세요.	Espera a que el micro esté listo.	Aguarde o microfone ficar pronto.	Attendez que le micro soit prêt.	Warten, bis das Mikro bereit ist.	Дождитесь готовности микрофона.
+Speech service busy. Try later.	認識中です。後で再試行してください。	인식 중입니다. 나중에 다시 시도하세요.	Servicio ocupado. Inténtalo luego.	Serviço ocupado. Tente mais tarde.	Service occupé. Réessayez plus tard.	Dienst belegt. Später versuchen.	Сервис занят. Повторите позже.
+Allow microphone access in settings	設定でマイクを許可してください	설정에서 마이크를 허용하세요	Permite el micrófono en Ajustes	Permita o microfone nos ajustes	Autorisez le micro dans les réglages	Mikro in Einstellungen erlauben	Разрешите микрофон в настройках
+Too many requests. Try later.	リクエスト過多。後で再試行してください。	요청이 많습니다. 나중에 다시 시도하세요.	Demasiadas solicitudes. Inténtalo luego.	Muitas solicitações. Tente mais tarde.	Trop de demandes. Réessayez plus tard.	Zu viele Anfragen. Später versuchen.	Много запросов. Повторите позже.
+Language pack missing. Try system dictation.	言語パックなし。システム音声入力をお試しください。	언어 팩 없음. 시스템 받아쓰기를 사용하세요.	Falta el idioma. Usa el dictado del sistema.	Idioma ausente. Use o ditado do sistema.	Langue absente. Essayez la dictée système.	Sprachpaket fehlt. Systemdiktat versuchen.	Нет языкового пакета. Попробуйте диктовку ОС.
+Speech error. Try keyboard dictation.	認識エラー。キーボード音声をお試しください。	인식 오류. 키보드 음성을 사용하세요.	Error de voz. Usa la voz del teclado.	Erro de voz. Use a voz do teclado.	Erreur vocale. Essayez le micro du clavier.	Erkennungsfehler. Tastaturmikro versuchen.	Ошибка речи. Попробуйте микрофон клавиатуры.
+Auto-send unavailable. Switch to manual send.	自動送信不可。手動送信に変更してください。	자동 전송 불가. 수동 전송으로 바꾸세요.	Sin envío automático. Usa el manual.	Sem envio automático. Use o manual.	Envoi auto indisponible. Passez en manuel.	Automatik nicht verfügbar. Manuell senden.	Автоотправка недоступна. Включите ручную.
+No speech service. Use keyboard dictation.	音声サービスなし。キーボード音声をお試しください。	음성 서비스 없음. 키보드 음성을 사용하세요.	Sin servicio de voz. Usa el teclado.	Sem serviço de voz. Use o teclado.	Service indisponible. Essayez le micro du clavier.	Kein Sprachdienst. Tastaturmikro nutzen.	Нет голосовой службы. Используйте микрофон клавиатуры.
+Preparing…	準備中…	준비 중…	Preparando…	Preparando…	Préparation…	Vorbereiten…	Подготовка…
+Waiting for microphone	マイク待機中	마이크 대기 중	Esperando al micrófono	Aguardando microfone	Attente du micro	Warten auf Mikro	Ожидание микрофона
+Not paired. Draft saved.	未ペアリング。下書きに保存。	페어링 안 됨. 초안 저장됨.	Sin vínculo. Borrador guardado.	Sem pareamento. Rascunho salvo.	Non associé. Brouillon enregistré.	Nicht gekoppelt. Entwurf gespeichert.	Нет сопряжения. Черновик сохранён.
+Target unconfirmed. Draft saved.	入力先未確認。下書きに保存。	대상 미확인. 초안 저장됨.	Destino sin confirmar. Borrador guardado.	Destino não confirmado. Rascunho salvo.	Cible non confirmée. Brouillon enregistré.	Ziel unbestätigt. Entwurf gespeichert.	Цель не подтверждена. Черновик сохранён.
+No input target. Draft saved.	入力先なし。下書きに保存。	입력 대상 없음. 초안 저장됨.	Sin destino. Borrador guardado.	Sem destino. Rascunho salvo.	Aucune cible. Brouillon enregistré.	Kein Ziel. Entwurf gespeichert.	Нет поля ввода. Черновик сохранён.
+Draft changed. Insert manually.	下書き変更済み。手動で挿入してください。	초안이 바뀌었습니다. 직접 삽입하세요.	Borrador editado. Inserta manualmente.	Rascunho editado. Insira manualmente.	Brouillon modifié. Insérez manuellement.	Entwurf geändert. Manuell einfügen.	Черновик изменён. Вставьте вручную.
+Preparing to record…	録音準備中…	녹음 준비 중…	Preparando audio…	Preparando áudio…	Préparation audio…	Aufnahme vorbereiten…	Подготовка записи…
+Loading offline model. Please wait.	オフラインモデルを読込中…	오프라인 모델 로딩 중…	Cargando modelo local…	Carregando modelo local…	Chargement du modèle local…	Offline-Modell wird geladen…	Загрузка локальной модели…
+Release to send	離して送信	놓아서 전송	Suelta para enviar	Solte para enviar	Relâcher pour envoyer	Loslassen zum Senden	Отпустите для отправки
+Release to stop	離して停止	놓아서 중지	Suelta para parar	Solte para parar	Relâcher pour arrêter	Loslassen zum Stoppen	Отпустите для остановки
+Tap to stop	タップで停止	탭하여 중지	Toca para parar	Toque para parar	Toucher pour arrêter	Tippen zum Stoppen	Нажмите для остановки
+Recording · Desktop transcription	録音中 · PC 文字起こし	녹음 중 · PC 전사	Grabando · Transcripción en PC	Gravando · Transcrição no PC	Enregistrement · Transcription sur PC	Aufnahme · PC-Transkription	Запись · Распознавание на ПК
+Listening offline	オフライン認識中	오프라인 인식 중	Escuchando sin conexión	Ouvindo offline	Écoute hors ligne	Offline-Erkennung	Распознавание офлайн
+No text recognized	認識結果なし	인식된 텍스트 없음	Sin texto reconocido	Nenhum texto reconhecido	Aucun texte reconnu	Kein Text erkannt	Текст не распознан
+Cannot start. Try keyboard dictation.	開始できません。キーボード音声をお試しください。	시작 실패. 키보드 음성을 사용하세요.	Error al iniciar. Usa la voz del teclado.	Falha ao iniciar. Use a voz do teclado.	Échec du démarrage. Essayez le micro du clavier.	Start fehlgeschlagen. Tastaturmikro versuchen.	Ошибка запуска. Попробуйте микрофон клавиатуры.
+Recognition timed out. Try again.	時間切れ。もう一度お試しください。	시간 초과. 다시 시도하세요.	Tiempo agotado. Reintenta.	Tempo esgotado. Tente novamente.	Délai dépassé. Réessayez.	Zeit abgelaufen. Erneut versuchen.	Время истекло. Повторите.
+Transcribing on your computer. First load may take minutes.	PC で文字起こし中。初回は数分かかる場合があります。	PC 전사 중. 처음에는 몇 분 걸릴 수 있습니다.	Transcribiendo en PC. La primera vez puede tardar unos minutos.	Transcrevendo no PC. A primeira vez pode levar minutos.	Transcription sur PC. Le premier chargement peut prendre quelques minutes.	PC transkribiert. Der erste Start kann Minuten dauern.	Распознавание на ПК. Первый запуск может занять несколько минут.
+No transcript received	結果を受信できません	전사 결과 없음	No llegó la transcripción	Sem transcrição recebida	Aucune transcription reçue	Keine Transkription erhalten	Нет ответа с текстом
+Transcription failed	文字起こし失敗	전사 실패	Error de transcripción	Falha na transcrição	Échec de la transcription	Transkription fehlgeschlagen	Ошибка распознавания
+No speech recognized	音声を認識できません	음성 인식 실패	No se reconoció voz	Voz não reconhecida	Voix non reconnue	Keine Sprache erkannt	Речь не распознана
+Draft saved	下書きに保存	초안 저장됨	Borrador guardado	Rascunho salvo	Brouillon enregistré	Entwurf gespeichert	Черновик сохранён
+Waiting for input target…	入力先を確認中…	입력 대상 확인 중…	Esperando destino…	Aguardando destino…	Attente de la cible…	Warten auf Eingabefeld…	Ожидание поля ввода…
+Send on release	離すと送信	놓으면 전송	Enviar al soltar	Enviar ao soltar	Envoi au relâchement	Senden beim Loslassen	Отправка при отпускании
+Connect computer	PC 接続	PC 연결	Conectar PC	Conectar PC	Connecter le PC	PC verbinden	Подключить ПК
+Scan QR code	QR コードをスキャン	QR 코드 스캔	Escanear QR	Ler código QR	Scanner le QR code	QR-Code scannen	Сканировать QR-код
+Enter pairing code	ペアリングコード入力	페어링 코드 입력	Introducir código	Inserir código	Saisir le code	Kopplungscode eingeben	Ввести код сопряжения
+Disconnect and forget	切断して登録解除	연결 해제 및 삭제	Desconectar y olvidar	Desconectar e esquecer	Déconnecter et oublier	Trennen und vergessen	Отключить и забыть
+Paste pairing code from computer	PC のコードを貼り付け	PC의 코드 붙여넣기	Pega el código del PC	Cole o código do PC	Collez le code du PC	Code vom PC einfügen	Вставьте код с ПК
+Pair manually	手動ペアリング	수동 페어링	Vincular a mano	Parear manualmente	Associer manuellement	Manuell koppeln	Сопрячь вручную
+Connect	接続	연결	Conectar	Conectar	Connecter	Verbinden	Подключить
+Invalid pairing code	コードが無効です	잘못된 코드	Código inválido	Código inválido	Code incorrect	Ungültiger Code	Неверный код
+Permission denied	権限がありません	권한 거부됨	Permiso denegado	Permissão negada	Autorisation refusée	Zugriff verweigert	Доступ запрещён
+Access granted. Start speaking again.	許可されました。もう一度話してください。	허용되었습니다. 다시 말하세요.	Permiso concedido. Vuelve a hablar.	Acesso concedido. Fale novamente.	Accès autorisé. Reparlez.	Zugriff erlaubt. Erneut sprechen.	Доступ разрешён. Говорите снова.
+Camera unavailable. Pair manually.	カメラ使用不可。手動ペアリングしてください。	카메라 사용 불가. 수동으로 페어링하세요.	Cámara no disponible. Vincula a mano.	Câmera indisponível. Pareie manualmente.	Caméra indisponible. Associez manuellement.	Keine Kamera. Manuell koppeln.	Камера недоступна. Сопрягите вручную.
+ timed out	 時間切れ	 시간 초과	 sin respuesta	 tempo esgotado	 délai dépassé	 Zeit abgelaufen	 время истекло
+Computer unreachable. Check Wi-Fi.	PC に届きません。Wi-Fi を確認してください。	PC에 연결할 수 없습니다. Wi-Fi를 확인하세요.	PC inaccesible. Revisa el wifi.	PC inacessível. Confira o Wi-Fi.	PC inaccessible. Vérifiez le Wi-Fi.	PC nicht erreichbar. WLAN prüfen.	ПК недоступен. Проверьте Wi-Fi.
+Connection failed. Check computer.	接続失敗。PC を確認してください。	연결 실패. PC를 확인하세요.	Error de conexión. Revisa el PC.	Falha de conexão. Confira o PC.	Connexion impossible. Vérifiez le PC.	Verbindung fehlgeschlagen. PC prüfen.	Ошибка подключения. Проверьте ПК.
+Authentication	認証	인증	Autenticación	Autenticação	Authentification	Authentifizierung	Аутентификация
+Authentication interrupted. Scan again.	認証中断。再スキャンしてください。	인증 중단. 다시 스캔하세요.	Autenticación interrumpida. Escanea de nuevo.	Autenticação interrompida. Escaneie de novo.	Authentification interrompue. Rescannez.	Authentifizierung unterbrochen. Erneut scannen.	Проверка прервана. Сканируйте снова.
+Allow local network access	ローカルネットワークを許可してください	로컬 네트워크 접근을 허용하세요	Permite el acceso a la red local	Permita acesso à rede local	Autorisez l’accès au réseau local	Lokalen Netzwerkzugriff erlauben	Разрешите доступ к локальной сети
+ failed ·	 失敗 ·	 실패 ·	 error ·	 falha ·	 échec ·	 fehlgeschlagen ·	 ошибка ·
+Waiting for computer	PC の応答待ち	PC 응답 대기	Esperando al PC	Aguardando PC	Attente du PC	Warten auf PC	Ожидание ПК
+ timed out,	 時間切れ、	 시간 초과,	 sin respuesta,	 tempo esgotado,	 délai dépassé,	 Zeit abgelaufen,	 время истекло,
+ unreachable,	 到達不可、	 연결 불가,	 inaccesible,	 inacessível,	 inaccessible,	 nicht erreichbar,	 недоступен,
+Encryption	暗号化	암호화	Cifrado	Criptografia	Chiffrement	Verschlüsselung	Шифрование
+Decryption	復号	복호화	Descifrado	Descriptografia	Déchiffrement	Entschlüsselung	Расшифровка
+Offline model failed. Try system dictation.	モデルエラー。システム音声入力をお試しください。	모델 오류. 시스템 받아쓰기를 사용하세요.	Error del modelo. Usa el dictado del sistema.	Falha do modelo. Use o ditado do sistema.	Erreur du modèle. Essayez la dictée système.	Modellfehler. Systemdiktat nutzen.	Ошибка модели. Используйте диктовку ОС.
+Model ready. Please start speaking again.	モデル準備完了。もう一度話してください。	모델 준비 완료. 다시 말하세요.	Modelo listo. Vuelve a hablar.	Modelo pronto. Fale novamente.	Modèle prêt. Reparlez.	Modell bereit. Erneut sprechen.	Модель готова. Говорите снова.
+Recording failed. Check microphone access.	録音失敗。マイクの権限を確認してください。	녹음 실패. 마이크 권한을 확인하세요.	Error al grabar. Revisa el permiso del micro.	Falha ao gravar. Verifique a permissão do microfone.	Échec de l’enregistrement. Vérifiez l’accès au micro.	Aufnahmefehler. Mikrofonzugriff prüfen.	Ошибка записи. Проверьте доступ к микрофону.
+Recording too short	録音が短すぎます	녹음이 너무 짧습니다	Grabación muy corta	Gravação muito curta	Enregistrement trop court	Aufnahme zu kurz	Запись слишком короткая
+App language	アプリの言語	앱 언어	Idioma de la app	Idioma do app	Langue de l’app	App-Sprache	Язык приложения
+System default	システム既定	시스템 기본값	Idioma del sistema	Padrão do sistema	Langue du système	Systemstandard	Как в системе
+Add shortcut	キーを追加	단축키 추가	Añadir atajo	Adicionar atalho	Ajouter un raccourci	Kürzel hinzufügen	Добавить клавишу
+Hide key	キーを隠す	키 숨기기	Ocultar tecla	Ocultar tecla	Masquer la touche	Taste ausblenden	Скрыть клавишу
+Hidden	非表示	숨김	Oculta	Oculta	Masquée	Ausgeblendet	Скрыто
+Key name	キー名	키 이름	Nombre	Nome	Nom	Name	Название
+Action	操作	동작	Acción	Ação	Action	Aktion	Действие
+Remove	削除	삭제	Eliminar	Remover	Supprimer	Entfernen	Удалить
+Remove shortcut?	キーを削除しますか？	단축키를 삭제할까요?	¿Eliminar el atajo?	Remover o atalho?	Supprimer le raccourci ?	Kürzel entfernen?	Удалить клавишу?
+Ctrl+C can interrupt a task or exit a terminal session. Send it to	Ctrl+C はタスクや端末を終了する可能性があります。送信先：	Ctrl+C는 작업 또는 터미널 세션을 종료할 수 있습니다. 전송 대상:	Ctrl+C puede detener la tarea o cerrar la terminal. Destino:	Ctrl+C pode interromper a tarefa ou encerrar o terminal. Destino:	Ctrl+C peut interrompre la tâche ou fermer le terminal. Destination :	Ctrl+C kann eine Aufgabe oder Terminalsitzung beenden. Ziel:	Ctrl+C может прервать задачу или сеанс терминала. Получатель:
+No shortcuts. Tap Edit to add one.	キーなし。「編集」で追加できます。	단축키가 없습니다. 편집에서 추가하세요.	Sin atajos. Pulsa Editar para añadir uno.	Sem atalhos. Toque em Editar para adicionar.	Aucun raccourci. Touchez Modifier pour en ajouter.	Keine Kürzel. Über Bearbeiten hinzufügen.	Нет клавиш. Нажмите «Изменить», чтобы добавить.

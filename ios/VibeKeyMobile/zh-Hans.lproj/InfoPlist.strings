@@ -1,0 +1,6 @@
+CFBundleDisplayName = "声键";
+CFBundleName = "声键";
+NSCameraUsageDescription = "扫描自己电脑的配对二维码";
+NSLocalNetworkUsageDescription = "通过 Wi-Fi 与配对的电脑交换文字及快捷键";
+NSMicrophoneUsageDescription = "录制需要转成文字的语音";
+NSSpeechRecognitionUsageDescription = "将语音识别为草稿，关闭离线模式时可能由 Apple 处理";

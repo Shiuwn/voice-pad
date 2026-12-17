@@ -1,0 +1,6 @@
+CFBundleDisplayName = "Vibe Key Mobile";
+CFBundleName = "Vibe Key Mobile";
+NSCameraUsageDescription = "컴퓨터의 페어링 QR 코드를 스캔합니다.";
+NSLocalNetworkUsageDescription = "페어링된 컴퓨터에 Wi-Fi로 텍스트와 단축키를 보냅니다.";
+NSMicrophoneUsageDescription = "받아쓰기를 위해 음성을 녹음합니다.";
+NSSpeechRecognitionUsageDescription = "음성을 텍스트로 변환합니다. 오프라인 모드를 끄면 Apple이 처리할 수 있습니다.";

@@ -1,0 +1,3 @@
+CFBundleDisplayName = "Vibe Key Mobile";
+CFBundleName = "Vibe Key Mobile";
+NSLocalNetworkUsageDescription = "Text und Kürzel vom gekoppelten Handy empfangen.";

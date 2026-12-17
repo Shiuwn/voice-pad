@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "NITRO_PRESET=static npm run generate && npm test",
+  "outputDirectory": ".output/public",
+  "trailingSlash": true
+}

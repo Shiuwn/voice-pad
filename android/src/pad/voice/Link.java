@@ -1,5 +1,7 @@
 package pad.voice;
 
+import static pad.voice.Language.tr;
+
 import java.net.*;
 import java.io.*;
 import java.security.SecureRandom;
@@ -23,15 +25,15 @@ class Link {
         }catch(UnknownHostException ignored){}
         throw new IllegalArgumentException();
     }
-    String stage="连接";
+    String stage=tr("连接", "Connect");
     String diagnosis(Exception e){
         String reason;
-        if(e instanceof SocketTimeoutException) reason=stage+"超时";
-        else if(e instanceof NoRouteToHostException) reason="无法到达 Mac，请检查 Wi-Fi";
-        else if(e instanceof ConnectException) reason="连接失败，请检查 Mac 是否在线";
-        else if(e instanceof EOFException && stage.equals("认证")) reason="认证中断，请重新扫码";
-        else if(e instanceof SecurityException) reason="请允许声键访问局域网";
-        else reason=stage+"失败 · "+e.getClass().getSimpleName();
+        if(e instanceof SocketTimeoutException) reason=stage+tr("超时", " timed out");
+        else if(e instanceof NoRouteToHostException) reason=tr("无法到达电脑，请检查 Wi-Fi", "Computer unreachable. Check Wi-Fi.");
+        else if(e instanceof ConnectException) reason=tr("连接失败，请检查电脑是否在线", "Connection failed. Check computer.");
+        else if(e instanceof EOFException && stage.equals(tr("认证", "Authentication"))) reason=tr("认证中断，请重新扫码", "Authentication interrupted. Scan again.");
+        else if(e instanceof SecurityException) reason=tr("请允许声键访问局域网", "Allow local network access");
+        else reason=stage+tr("失败 · ", " failed · ")+e.getClass().getSimpleName();
         return "○  "+host+" · "+attempts+transport+" "+reason;
     }
     private final SecretKeySpec key;
@@ -54,13 +56,13 @@ class Link {
             return exchange(json,port,wifi,iface,first6);
         }catch(IOException ex){
             // Never repeat a command once the request might have been sent.
-            if(local6==null || iface==null || !(stage.equals("连接")||stage.equals("等待 Mac 响应")))throw ex;
-            attempts=transport+(ex instanceof SocketTimeoutException?" 超时，":" 不通，");
+            if(local6==null || iface==null || !(stage.equals(tr("连接", "Connect"))||stage.equals(tr("等待电脑响应", "Waiting for computer"))))throw ex;
+            attempts=transport+(ex instanceof SocketTimeoutException?tr(" 超时，", " timed out, "):tr(" 不通，", " unreachable, "));
             return exchange(json,port,wifi,iface,!first6);
         }
     }
     String exchange(String json,int port,javax.net.SocketFactory wifi,NetworkInterface iface,boolean v6)throws Exception{
-        stage="连接";
+        stage=tr("连接", "Connect");
         transport=v6?"IPv6":"IPv4";
         InetAddress target=v6?Inet6Address.getByAddress(null,local6.getAddress(),iface.getIndex()):InetAddress.getByName(host);
         try(Socket s=wifi==null?new Socket(Proxy.NO_PROXY):wifi.createSocket()){
@@ -69,20 +71,20 @@ class Link {
             DataInputStream in=new DataInputStream(s.getInputStream());
             DataOutputStream out=new DataOutputStream(s.getOutputStream());
             byte[] challenge=new byte[32],iv=new byte[12];
-            stage="等待 Mac 响应";
+            stage=tr("等待电脑响应", "Waiting for computer");
             in.readFully(challenge);
-            stage="加密";
+            stage=tr("加密", "Encryption");
             new SecureRandom().nextBytes(iv);
             Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");
             cipher.init(Cipher.ENCRYPT_MODE,key,new GCMParameterSpec(128,iv));
             cipher.updateAAD(challenge);cipher.updateAAD(new byte[]{0});
             byte[] body=cipher.doFinal(json.getBytes(UTF_8));
             out.writeInt(body.length+12);out.write(iv);out.write(body);out.flush();
-            stage="认证";if(audio)s.setSoTimeout(240000);
+            stage=tr("认证", "Authentication");if(audio)s.setSoTimeout(240000);
             int size=in.readInt();
             if(size<28 || size>65536) throw new IOException();
             body=new byte[size-12];in.readFully(iv);in.readFully(body);
-            stage="解密";
+            stage=tr("解密", "Decryption");
             cipher.init(Cipher.DECRYPT_MODE,key,new GCMParameterSpec(128,iv));
             cipher.updateAAD(challenge);cipher.updateAAD(new byte[]{1});
             String reply=new String(cipher.doFinal(body),UTF_8);

@@ -17,7 +17,7 @@ func save(_ data:Data) throws {
 }
 var secret = testing ? Data(repeating:42,count:32) : ((try? Data(contentsOf:keyFile)) ?? randomKey())
 if pairOnly {
-    guard let current=try? Data(contentsOf:keyFile),current.count==32 else {print("请先启动已安装的声键");exit(1)}
+    guard let current=try? Data(contentsOf:keyFile),current.count==32 else {print(tr("请先启动已安装的声键", "Open Vibe Key Mobile first"));exit(1)}
     secret=current
 } else if !testing { try save(secret) }
 func address() -> String {
@@ -89,19 +89,23 @@ var paused=false
 @MainActor func handle(_ req:[String:String]) async ->[String:String] {
     let op=req["op"] ?? "", value=req["value"] ?? ""
     let current=NSWorkspace.shared.frontmostApplication
-    let name=testing ? "模拟 Mac" : (current?.localizedName ?? "Mac")
-    if paused {return ["error":"Mac 已暂停接收"]}
-    if !testing && !AXIsProcessTrusted() {return ["error":"请在 Mac 开启辅助功能权限"]}
+    let name=testing ? tr("模拟 Mac", "Test Mac") : (current?.localizedName ?? "Mac")
+    if paused {return ["error":tr("Mac 已暂停接收", "Mac input paused")]}
+    if !testing && !AXIsProcessTrusted() {return ["error":tr("请在 Mac 开启辅助功能权限", "Enable Accessibility on your Mac")]}
     if op=="status" {return ["app":name,"submit":"1","whisper":!testing && LocalSpeech.shared.ready ? "1":"0"]}
     if op=="audio" {
-        guard !testing else{return ["error":"测试端未安装模型"]}
-        var reply=await LocalSpeech.shared.transcribe(value)
+        let vocabulary = req["vocabulary"] ?? ""
+        guard vocabulary.utf8.count <= 200, !vocabulary.contains("<|"),
+              !vocabulary.unicodeScalars.contains(where: { $0.properties.generalCategory == .control || CharacterSet.newlines.contains($0) })
+        else {return ["error":tr("词库无效，请检查特殊字符及 200 字节限制", "Invalid vocabulary. Check for special characters and the 200-byte limit.")]}
+        guard !testing else{return ["error":tr("测试端未安装模型", "No model on test receiver")]}
+        var reply=await LocalSpeech.shared.transcribe(value, language: req["speechLang"], vocabulary:vocabulary)
         if reply["text"] != nil {reply["app"]=name}
         return reply
     }
     let pid=current?.processIdentifier ?? 0
     let field=testing ? nil : focused()
-    if let f=field, attribute(f,kAXSubroleAttribute)=="AXSecureTextField" {return ["error":"已阻止在密码框操作"]}
+    if let f=field, attribute(f,kAXSubroleAttribute)=="AXSecureTextField" {return ["error":tr("已阻止在密码框操作", "Password field blocked")]}
     if op=="begin" {
         targets=targets.filter{ $0.value.0.timeIntervalSinceNow > -180 }
         let token=UUID().uuidString
@@ -109,16 +113,16 @@ var paused=false
         return ["app":name,"token":token]
     }
     if let expected=req["target"], expected != name {
-        return ["error":"前台应用已变化，请重新选择按键"]
+        return ["error":tr("前台应用已变化，请重新选择按键", "App changed. Select the shortcut again.")]
     }
     if op=="key", press(value) {return ["app":name]}
     if op=="text" || op=="submit", !value.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty, value.utf8.count<=16000 {
         let submit=op=="submit"
-        if submit && req["token"]==nil {return ["error":"自动发送需要有效的录音目标"]}
+        if submit && req["token"]==nil {return ["error":tr("自动发送需要有效的录音目标", "Auto-send requires a valid target")]}
         if let token=req["token"] {
             guard let (date,old,element)=targets.removeValue(forKey:token), date.timeIntervalSinceNow > -180,old==pid,
                   testing || (field != nil && element != nil && CFEqual(field!,element!))
-            else {return ["error":"焦点变化或无法确认，请检查光标后手动填入"]}
+            else {return ["error":tr("焦点变化或无法确认，请检查光标后手动填入", "Focus changed or unconfirmed. Check cursor and insert manually.")]}
         }
         if testing {return ["app":name,"echo":value,"submitted":submit ? "1":"0"]}
         let board=NSPasteboard.general
@@ -129,12 +133,12 @@ var paused=false
                 try? await Task.sleep(nanoseconds:160_000_000)
                 guard !paused,secret==sessionKey,change==board.changeCount,pid==NSWorkspace.shared.frontmostApplication?.processIdentifier,
                       let old=field,let now=focused(),CFEqual(old,now),attribute(now,kAXSubroleAttribute) != "AXSecureTextField",
-                      press("ENTER") else{return ["error":"已尝试填入，焦点或剪贴板变化，未回车"]}
+                      press("ENTER") else{return ["error":tr("已尝试填入，焦点或剪贴板变化，未回车", "Paste attempted. Focus or clipboard changed. Enter skipped.")]}
             }
             return ["app":name,"submitted":submit ? "1":"0"]
         }
     }
-    return ["error":"输入失败或快捷键格式不支持"]
+    return ["error":tr("输入失败或快捷键格式不支持", "Input failed or unsupported shortcut")]
 }
 // One request per connection. Authenticate both directions against a fresh challenge.
 func accept(_ c:NWConnection) {
@@ -158,7 +162,11 @@ func accept(_ c:NWConnection) {
                     Task { @MainActor in
                         do {
                             guard key==SymmetricKey(data:secret) else {c.cancel();return}
-                            let result=await handle(req)
+                            // Older clients only supported Mandarin. Keep each connection's language isolated.
+                            let language = req["lang"] ?? "zh"
+                            let result = await Client.$language.withValue(language) {
+                                await handle(req)
+                            }
                             let response=try JSONEncoder().encode(result)
                             let sealed=try AES.GCM.seal(response,using:key,authenticating:challenge+Data([1])).combined!
                             var length=UInt32(sealed.count).bigEndian
@@ -176,7 +184,7 @@ let server=try NWListener(using:params,on:testing ? .any : NWEndpoint.Port(rawVa
 server.newConnectionHandler=accept
 server.stateUpdateHandler={state in
     if case .failed(let e)=state {
-        if !testing {let a=NSAlert();a.messageText="无法启动，请检查端口或是否已打开声键";a.runModal()}
+        if !testing {let a=NSAlert();a.messageText=tr("无法启动，请检查端口或是否已打开声键", "Cannot start. Check port or running instance.");a.runModal()}
         print(e);exit(1)
     }
 }
@@ -192,10 +200,10 @@ class Menu:NSObject, NSMenuDelegate {
     }
     @MainActor func menuNeedsUpdate(_ menu:NSMenu) {
         menu.removeAllItems()
-        menu.addItem(withTitle:address()+" · "+(AXIsProcessTrusted() ? "已授权" : "缺少辅助功能权限"),action:nil,keyEquivalent:"")
+        menu.addItem(withTitle:address()+" · "+(AXIsProcessTrusted() ? tr("已授权", "Authorized") : tr("缺少辅助功能权限", "Accessibility permission required")),action:nil,keyEquivalent:"")
         let model=menu.addItem(withTitle:LocalSpeech.shared.label,action:LocalSpeech.shared.mutable ? #selector(manageModel):nil,keyEquivalent:"")
         model.target=self
-        for (title,action) in [("Wi-Fi 双栈配对",#selector(pair)),("旧版 IPv4 配对",#selector(legacy)),("授权辅助功能",#selector(permission)),(paused ? "恢复接收":"暂停接收",#selector(toggle)),("撤销所有配对",#selector(reset)),("退出",#selector(quit))] {
+        for (title,action) in [(tr("Wi-Fi 双栈配对", "Pair over Wi-Fi"),#selector(pair)),(tr("旧版 IPv4 配对", "Legacy IPv4 pairing"),#selector(legacy)),(tr("授权辅助功能", "Allow Accessibility"),#selector(permission)),(paused ? tr("恢复接收", "Resume input"):tr("暂停接收", "Pause input"),#selector(toggle)),(tr("撤销所有配对", "Revoke all pairings"),#selector(reset)),(tr("退出", "Quit"),#selector(quit))] {
             menu.addItem(withTitle:title,action:action,keyEquivalent:"").target=self
         }
     }
@@ -203,7 +211,7 @@ class Menu:NSObject, NSMenuDelegate {
     @objc func quit(){NSApp.terminate(nil)}
     private func updateIcon() {
         guard let button=item.button else { return }
-        let label=paused ? "声键 · 已暂停" : "声键 · 正在接收"
+        let label=paused ? tr("声键 · 已暂停", "Vibe Key Mobile · Paused") : tr("声键 · 正在接收", "Vibe Key Mobile · Listening")
         button.image=StatusIcon.image(paused:paused)
         button.imagePosition = .imageOnly
         button.toolTip=label
@@ -224,17 +232,17 @@ class Menu:NSObject, NSMenuDelegate {
     func showCode(_ dual:Bool){
         NSApp.activate(ignoringOtherApps:true)
         let a=NSAlert(),ip=address()
-        if ip.isEmpty {a.messageText="请先连接局域网";a.runModal();return}
-        a.messageText="用声键扫描二维码"
-        a.informativeText="同一局域网 · "+ip+"\n扫码后可控制键盘，请勿分享二维码。"
+        if ip.isEmpty {a.messageText=tr("请先连接局域网", "Join a local network first");a.runModal();return}
+        a.messageText=tr("用声键扫描二维码", "Scan with Vibe Key Mobile")
+        a.informativeText=tr("同一局域网 · ", "Local network · ")+ip+tr("\n扫码后可控制键盘，请勿分享二维码。", "\nScanning grants keyboard access. Keep this code private.")
         let link=dual ? wifiV6(ip) : nil
-        if link != nil {a.messageText="Wi-Fi 双栈配对 · 安卓 0.4+"}
+        if link != nil {a.messageText=tr("Wi-Fi 双栈配对 · Android / iPhone", "Wi-Fi pairing · Android / iPhone")}
         let code=ip+"|"+secret.base64EncodedString()+(link.map{"|"+$0} ?? "")
         let qr=CIFilter(name:"CIQRCodeGenerator",parameters:["inputMessage":Data(code.utf8)])!.outputImage!.transformed(by:CGAffineTransform(scaleX:6,y:6))
         let view=NSImageView(frame:NSRect(x:0,y:0,width:qr.extent.width+28,height:qr.extent.height+28))
         view.wantsLayer=true;view.layer?.backgroundColor=NSColor.white.cgColor
         let img=NSImage(size:qr.extent.size);img.addRepresentation(NSCIImageRep(ciImage:qr));view.image=img
-        a.accessoryView=view;a.addButton(withTitle:"完成");a.addButton(withTitle:"复制配对串")
+        a.accessoryView=view;a.addButton(withTitle:tr("完成", "Done"));a.addButton(withTitle:tr("复制配对串", "Copy pairing code"))
         if a.runModal() == .alertSecondButtonReturn {
             let board=NSPasteboard.general
             board.clearContents();board.setString(code,forType:.string)
@@ -249,3 +257,25 @@ let controller=Menu()
 if pairOnly {DispatchQueue.main.async{controller.pair();app.terminate(nil)}}
 else if !UserDefaults.standard.bool(forKey:"shown"){UserDefaults.standard.set(true,forKey:"shown"); DispatchQueue.main.async{controller.pair()}}
 app.run()
+
+
+private enum Client {
+    @TaskLocal static var language: String?
+    static let bundles: [String:Bundle] = Dictionary(uniqueKeysWithValues:
+        ["ja","ko","es","pt","fr","de","ru"].compactMap { code -> (String,Bundle)? in
+            guard let url = Bundle.main.url(forResource:code, withExtension:"lproj"),
+                  let bundle = Bundle(url:url) else { return nil }
+            return (code,bundle)
+        })
+}
+
+func tr(_ zh: String, _ en: String) -> String {
+    let language = Client.language ?? Bundle.main.preferredLocalizations.first ?? "en"
+    if !language.hasPrefix("zh") {
+        return Client.bundles[language]?.localizedString(forKey:en, value:en, table:nil) ?? en
+    }
+    if language.hasPrefix("zh-Hant") {
+        return zh.applyingTransform(StringTransform("Hans-Hant"), reverse: false) ?? zh
+    }
+    return zh
+}

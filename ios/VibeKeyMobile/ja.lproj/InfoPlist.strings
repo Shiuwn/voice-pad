@@ -1,0 +1,6 @@
+CFBundleDisplayName = "Vibe Key Mobile";
+CFBundleName = "Vibe Key Mobile";
+NSCameraUsageDescription = "このコンピュータのペアリング用 QR コードを読み取ります。";
+NSLocalNetworkUsageDescription = "ペアリング済みの PC に Wi-Fi でテキストやショートカットを送信します。";
+NSMicrophoneUsageDescription = "音声入力用に録音します。";
+NSSpeechRecognitionUsageDescription = "音声を文字に変換します。オフラインをオフにすると Apple が処理する場合があります。";

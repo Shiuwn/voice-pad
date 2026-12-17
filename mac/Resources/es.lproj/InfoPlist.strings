@@ -1,0 +1,3 @@
+CFBundleDisplayName = "Vibe Key Mobile";
+CFBundleName = "Vibe Key Mobile";
+NSLocalNetworkUsageDescription = "Recibe texto y atajos del móvil enlazado.";

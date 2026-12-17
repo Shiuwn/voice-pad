@@ -1,0 +1,3 @@
+CFBundleDisplayName = "Vibe Key Mobile";
+CFBundleName = "Vibe Key Mobile";
+NSLocalNetworkUsageDescription = "Recevez du texte et des raccourcis du téléphone jumelé.";

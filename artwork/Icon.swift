@@ -21,9 +21,9 @@ func render(_ n:Int,_ path:String) {
     let dest=CGImageDestinationCreateWithURL(URL(fileURLWithPath:path) as CFURL,UTType.png.identifier as CFString,1,nil)!
     CGImageDestinationAddImage(dest,c.makeImage()!,nil);precondition(CGImageDestinationFinalize(dest))
 }
-render(1024,"ios/VoicePad/Assets.xcassets/AppIcon.appiconset/Icon.png")
+render(1024,"ios/VibeKeyMobile/Assets.xcassets/AppIcon.appiconset/Icon.png")
 render(192,"android/res/drawable-xxxhdpi/voicepad.png")
-let input=CGImageSourceCreateWithURL(URL(fileURLWithPath:"ios/VoicePad/Assets.xcassets/AppIcon.appiconset/Icon.png") as CFURL,nil)!
+let input=CGImageSourceCreateWithURL(URL(fileURLWithPath:"ios/VibeKeyMobile/Assets.xcassets/AppIcon.appiconset/Icon.png") as CFURL,nil)!
 let logo=CGImageSourceCreateImageAtIndex(input,0,nil)!
 let mac=CGContext(data:nil,width:1024,height:1024,bitsPerComponent:8,bytesPerRow:0,space:CGColorSpace(name:CGColorSpace.sRGB)!,bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
 let tile=CGRect(x:96,y:96,width:832,height:832)

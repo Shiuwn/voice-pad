@@ -1,0 +1,6 @@
+CFBundleDisplayName = "Vibe Key Mobile";
+CFBundleName = "Vibe Key Mobile";
+NSCameraUsageDescription = "Scannez le QR de jumelage de votre ordinateur.";
+NSLocalNetworkUsageDescription = "Envoyez du texte et des raccourcis à votre ordinateur jumelé par Wi-Fi.";
+NSMicrophoneUsageDescription = "Enregistrez la voix pour la dictée.";
+NSSpeechRecognitionUsageDescription = "Transcription vocale. Apple peut traiter le son si le mode hors ligne est désactivé.";

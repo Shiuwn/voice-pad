@@ -1,0 +1,6 @@
+CFBundleDisplayName = "聲鍵";
+CFBundleName = "聲鍵";
+NSCameraUsageDescription = "掃描自己電腦的配對二維碼";
+NSLocalNetworkUsageDescription = "透過 Wi-Fi 與配對的電腦交換文字及快捷鍵";
+NSMicrophoneUsageDescription = "錄製需要轉成文字的語音";
+NSSpeechRecognitionUsageDescription = "將語音辨識為草稿，關閉離線模式時可能由 Apple 處理";

@@ -1,0 +1,11 @@
+{
+  "zh": ["中文", "zh-CN", "zh_CN"],
+  "en": ["English", "en", "en_US"],
+  "ja": ["日本語", "ja", "ja_JP"],
+  "ko": ["한국어", "ko", "ko_KR"],
+  "es": ["Español", "es", "es_ES"],
+  "pt": ["Português", "pt", "pt_BR"],
+  "fr": ["Français", "fr", "fr_FR"],
+  "de": ["Deutsch", "de", "de_DE"],
+  "ru": ["Русский", "ru", "ru_RU"]
+}

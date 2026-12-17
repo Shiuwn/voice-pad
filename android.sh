@@ -20,5 +20,5 @@ if [ ! -f "$key" ]; then
  key=build/debug.keystore
  test -f "$key" || keytool -genkeypair -keystore "$key" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 3650 -dname CN=AndroidDebug
 fi
-"$tools/apksigner" sign --ks "$key" --ks-pass pass:android --out dist/VoicePad.apk build/aligned.apk
-"$tools/apksigner" verify dist/VoicePad.apk
+"$tools/apksigner" sign --ks "$key" --ks-pass pass:android --out dist/VibeKeyMobile.apk build/aligned.apk
+"$tools/apksigner" verify dist/VibeKeyMobile.apk

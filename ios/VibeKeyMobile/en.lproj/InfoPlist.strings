@@ -1,0 +1,6 @@
+CFBundleDisplayName = "Vibe Key Mobile";
+CFBundleName = "Vibe Key Mobile";
+NSCameraUsageDescription = "Scan the pairing QR code on your computer.";
+NSLocalNetworkUsageDescription = "Send text and shortcuts to your paired computer over Wi-Fi.";
+NSMicrophoneUsageDescription = "Record speech for dictation.";
+NSSpeechRecognitionUsageDescription = "Transcribe speech. Apple may process audio when offline mode is off.";

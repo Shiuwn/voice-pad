@@ -1,0 +1,3 @@
+CFBundleDisplayName = "聲鍵";
+CFBundleName = "聲鍵";
+NSLocalNetworkUsageDescription = "接收已配對手機的文字與快捷鍵。";
