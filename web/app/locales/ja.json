@@ -13,7 +13,7 @@
   "speakBody": "Cursor のチャット欄をクリック。マイクを押しながら「検索に300ミリ秒のデバウンスを設定し、単体テストを追加して」と英語または中国語で伝えます。",
   "review": "確認して送信",
   "reviewBody": "入力された指示を確認し、「送信」をタップ。ターミナルでは Enter でコマンドが実行されることがあります。",
-  "android": "Android 9 以降 · デバッグ署名",
+  "android": "Android 9 以降 · リリース署名済み",
   "mac": "Apple シリコン · macOS 15 以降 · アドホック署名",
   "windows": "Windows 7 以降が対象 · Win7 は未検証",
   "trayQuestion": "Windows ではウィンドウを閉じても入力を受け付けますか？",

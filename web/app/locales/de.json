@@ -13,7 +13,7 @@
   "speakBody": "Klicke in den Cursor-Chat. Halte die Mikrofontaste und sage etwa auf Englisch „Debounce search by 300 milliseconds and add a unit test.“",
   "review": "Prüfen und senden",
   "reviewBody": "Prüfe den eingefügten Prompt und tippe auf „Senden“. Im Terminal kann die Eingabetaste einen Befehl ausführen.",
-  "android": "Android 9+ · Debug-Signatur",
+  "android": "Android 9+ · Release-Signatur",
   "mac": "Apple Silicon · macOS 15+ · Ad-hoc-Signatur",
   "windows": "Für Windows 7+ · Auf Win7 noch ungetestet",
   "trayQuestion": "Empfängt Windows nach dem Schließen des Fensters weiter Eingaben?",

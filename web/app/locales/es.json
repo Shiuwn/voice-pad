@@ -13,7 +13,7 @@
   "speakBody": "Haz clic en el chat de Cursor, mantén pulsado el micrófono y di «Añade un debounce de 300 milisegundos a la búsqueda y una prueba unitaria».",
   "review": "Revisa y envía",
   "reviewBody": "Revisa el texto insertado y toca Enviar cuando esté listo. En una terminal, Enter puede ejecutar un comando.",
-  "android": "Android 9+ · Firma de depuración",
+  "android": "Android 9+ · Firma de producción",
   "mac": "Apple Silicon · macOS 15+ · Firma ad hoc",
   "windows": "Para Windows 7 o posterior · Sin probar en Windows 7",
   "trayQuestion": "¿Windows sigue recibiendo texto al cerrar la ventana?",

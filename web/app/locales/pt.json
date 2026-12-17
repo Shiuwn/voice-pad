@@ -13,7 +13,7 @@
   "speakBody": "Clique no chat do Cursor. Segure o microfone e diga “Adicione debounce de 300 milissegundos à busca e inclua um teste unitário”.",
   "review": "Revise e envie",
   "reviewBody": "Confira o prompt inserido e toque em Enviar quando estiver pronto. Em um terminal, Enter pode executar um comando.",
-  "android": "Android 9+ · Assinatura de depuração",
+  "android": "Android 9+ · Assinatura de produção",
   "mac": "Apple Silicon · macOS 15+ · Assinatura ad hoc",
   "windows": "Para Windows 7 ou posterior · Sem testes no Windows 7",
   "trayQuestion": "O Windows continua recebendo texto quando fecho a janela?",

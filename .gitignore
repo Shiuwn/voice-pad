@@ -20,3 +20,9 @@ web/.env.local
 windows/brand_windows_386.syso
 windows/native/worker.exe
 windows/native/worker-avx.exe
+
+# Android signing secrets
+*.keystore
+*.jks
+*.p12
+*.pass

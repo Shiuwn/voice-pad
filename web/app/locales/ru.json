@@ -13,7 +13,7 @@
   "speakBody": "Щёлкните в поле чата Cursor. Удерживая кнопку микрофона, скажите по-английски «Debounce search by 300 milliseconds and add a unit test».",
   "review": "Проверьте и отправьте",
   "reviewBody": "Проверьте вставленный запрос и нажмите «Отправить». В терминале клавиша Enter может запустить команду.",
-  "android": "Android 9+ · Отладочная подпись",
+  "android": "Android 9+ · Релизная подпись",
   "mac": "Apple Silicon · macOS 15+ · Локальная подпись",
   "windows": "Для Windows 7+ · На Win7 ещё не проверено",
   "trayQuestion": "Будет ли Windows принимать ввод, если закрыть окно?",

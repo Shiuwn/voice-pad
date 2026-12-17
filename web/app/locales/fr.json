@@ -13,7 +13,7 @@
   "speakBody": "Cliquez dans le champ de Cursor. Maintenez le micro du téléphone et dictez votre demande en chinois ou en anglais.",
   "review": "Relisez avant d’envoyer",
   "reviewBody": "Relâchez le bouton et relisez le texte sur l’ordinateur. Envoyer simule la touche Entrée, qui peut exécuter une commande dans un terminal.",
-  "android": "Android 9 ou ultérieur · Signature de test",
+  "android": "Android 9 ou ultérieur · Signature de production",
   "mac": "Puce Apple · macOS 15 ou ultérieur · Signature locale",
   "windows": "Compatible en principe avec Windows 7 et versions ultérieures · Non testé sous Windows 7",
   "trayQuestion": "La fermeture de la fenêtre Windows arrête-t-elle la réception ?",

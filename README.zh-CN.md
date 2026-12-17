@@ -20,7 +20,7 @@
 
 | 平台 | 安装与首次授权 |
 | --- | --- |
-| Android 9+ | 安装测试签名的 `dist/VibeKeyMobile.apk`。扫码时允许使用相机，首次录音时允许使用麦克风。 |
+| Android 9+ | 安装[官网正式签名的 APK](https://vibe-key-mobile.vercel.app/downloads/VibeKeyMobile.apk)。扫码时允许使用相机，首次录音时允许使用麦克风。 |
 | iOS 17+ | 在 Xcode 打开 `ios/VibeKeyMobile.xcodeproj`，选择开发团队和真机，签名运行。允许本地网络、相机和麦克风。Apple 听写还需语音识别权限。 |
 | Windows | 运行 `dist/VibeKeyMobile.exe`，无需安装。防火墙只允许专用网络。32 位构建面向 Windows 7 及以上，Win7 真机尚待验证。 |
 | Apple Silicon Mac，macOS 15+ | 解压 `dist/VibeKeyMobile-Mac.zip`，把应用拖到「应用程序」。应用经本机临时签名，未经 Apple 公证。点菜单栏声波图标 →「授权辅助功能」，在「隐私与安全性 → 辅助功能」开启声键，允许本地网络和传入连接。 |
@@ -100,6 +100,15 @@ Android 内置 Vosk Small，首次启动模型需解压和加载。未连接电�
 | iPhone | 在已启动的模拟器执行 `bash ios.sh`，可用 `SIMULATOR` 指定 UDID。先构建 Mac，再用专用模拟器执行 `bash ios.sh test`，会修改并恢复第一个默认按键。模拟器使用手动配对，模拟器包不能安装到真机。 |
 
 模型权重另行下载。发布前请在目标系统验证扫码、局域网、听写质量、应用切换和实际输入。
+
+### Android 签名与升级
+
+官网从 0.7.1 开始使用正式签名。已安装官网 0.7 的用户可直接安装新版，无需先卸载。APK 包含签名轮换证明，用于保留原有的配对和设置。其他密钥签名的自行构建版本可能无法覆盖安装。卸载会清除本地数据。
+
+用 `apksigner verify --verbose --print-certs VibeKeyMobile.apk` 验证安装包。正式签名证书的 SHA-256 指纹为 `e2e66fb98572cdbd54d84d072fbe5b7dfbd3db88efa69be476e210de078926cb`。
+
+- 开发时运行 `bash android.sh` 生成 `dist/VibeKeyMobile-debug.apk`。WSL 可使用 Windows JDK 和 SDK，将 `ANDROID_HOME` 设为挂载路径。若安装的是 SDK 34，设置 `ANDROID_PLATFORM=34` 和 `ANDROID_BUILD_TOOLS=34.0.0`。
+- 维护者运行 `bash android.sh release` 生成官网使用的 `dist/VibeKeyMobile.apk`。用 `VIBE_SIGNING_DIR` 指向包含 `release.p12`（别名 `vibe-key-mobile`）和 `release.lineage` 的目录，`VIBE_SIGNING_PASSWORD_FILE` 指向独立的密码文件。请在仓库外分别安全备份，后续发布继续使用同一密钥和轮换证明。
 
 ## Nuxt 网站与 Vercel
 

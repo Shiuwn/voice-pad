@@ -13,7 +13,7 @@
   "speakBody": "Focus Cursor chat. Hold the mic and say “Debounce search by 300 milliseconds and add a unit test.”",
   "review": "Review and send",
   "reviewBody": "Check the inserted prompt and tap Send when ready. Enter can execute a command in a terminal.",
-  "android": "Android 9+ · Debug signed",
+  "android": "Android 9+ · Release signed",
   "mac": "Apple Silicon · macOS 15+ · Ad hoc signing",
   "windows": "Targets Windows 7+ · Untested on Win7",
   "trayQuestion": "Does Windows keep receiving input when I close the window?",

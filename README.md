@@ -20,7 +20,7 @@ Pick one phone app and one desktop receiver. The paths under `dist/` refer to lo
 
 | Platform | Installation and permissions |
 | --- | --- |
-| Android 9+ | Install the debug-signed `dist/VibeKeyMobile.apk`. Allow camera access for pairing and microphone access for dictation. |
+| Android 9+ | Install the [release-signed APK](https://vibe-key-mobile.vercel.app/downloads/VibeKeyMobile.apk). Allow camera access for pairing and microphone access for dictation. |
 | iOS 17+ | Open `ios/VibeKeyMobile.xcodeproj` in Xcode, select a development team and your iPhone, then sign and run. Allow local network, camera and microphone access. Apple dictation also needs speech recognition permission. |
 | Windows | Run `dist/VibeKeyMobile.exe` directly. Allow private networks only in the firewall. The 32-bit build targets Windows 7 and later. Testing on Windows 7 hardware is pending. |
 | Apple Silicon Mac, macOS 15+ | Unzip `dist/VibeKeyMobile-Mac.zip` and move the app to Applications. The build uses an ad hoc signature and has no Apple notarization. Open the waveform menu bar icon and enable Vibe Key Mobile in System Settings → Privacy & Security → Accessibility. Allow local network access and incoming connections. |
@@ -100,6 +100,15 @@ Run the scripts from the repository root. Initial builds need network access.
 | iPhone | Boot an iPhone simulator and run `bash ios.sh`. Optionally set `SIMULATOR` to its UDID. After building the Mac app, run `bash ios.sh test` on a dedicated simulator. The test changes and restores the first default key. Pair manually in the simulator. Simulator builds cannot be installed on real phones. |
 
 Desktop model weights are downloaded separately. Check camera pairing, Wi-Fi, recognition quality, focus switching and input in target apps on physical devices before release.
+
+### Android signing and updates
+
+The website distributes release-signed APKs starting with 0.7.1. Install the update directly over the website’s 0.7 build. The APK includes proof of signing key rotation so Android can retain existing pairings and settings. Builds signed with an unrelated key may conflict. Uninstalling erases local data.
+
+Verify the download with `apksigner verify --verbose --print-certs VibeKeyMobile.apk`. The release certificate SHA-256 fingerprint is `e2e66fb98572cdbd54d84d072fbe5b7dfbd3db88efa69be476e210de078926cb`.
+
+- For development, `bash android.sh` produces `dist/VibeKeyMobile-debug.apk`. In WSL, you can use the Windows JDK and SDK with a mounted path for `ANDROID_HOME`. For SDK 34 set `ANDROID_PLATFORM=34` and `ANDROID_BUILD_TOOLS=34.0.0`.
+- Maintainers run `bash android.sh release` to build the website’s `dist/VibeKeyMobile.apk`. Point `VIBE_SIGNING_DIR` to the directory containing `release.p12` (alias `vibe-key-mobile`) and `release.lineage`. Point `VIBE_SIGNING_PASSWORD_FILE` to a separate password file. Keep secure backups outside the repository and reuse the same key and lineage for future updates.
 
 ## Nuxt and Vercel
 

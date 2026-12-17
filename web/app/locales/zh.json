@@ -13,7 +13,7 @@
   "speakBody": "点一下 Cursor 的对话框，按住手机语音键说「给搜索框加上 300 毫秒防抖，再补一个单元测试」。",
   "review": "检查再发送",
   "reviewBody": "松开后核对电脑上的文字，确认无误再点发送。终端里按回车可能直接执行命令。",
-  "android": "Android 9 及以上 · 测试签名",
+  "android": "Android 9 及以上 · 正式签名",
   "mac": "Apple Silicon · macOS 15+ · 本地签名",
   "windows": "Win7 兼容构建 · 尚未在 Win7 实测",
   "trayQuestion": "关闭 Windows 窗口后还会接收输入吗？",

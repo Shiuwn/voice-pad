@@ -13,7 +13,7 @@
   "speakBody": "Cursor 채팅 입력란을 클릭하세요. 마이크를 누른 채 ‘검색에 300밀리초 디바운스를 적용하고 단위 테스트를 추가해 줘’라고 영어나 중국어로 말해 보세요.",
   "review": "확인 후 보내기",
   "reviewBody": "입력된 프롬프트를 확인하고 보내기를 누르세요. 터미널에서 Enter를 누르면 명령이 실행될 수 있습니다.",
-  "android": "Android 9 이상 · 디버그 서명",
+  "android": "Android 9 이상 · 릴리스 서명",
   "mac": "Apple Silicon · macOS 15 이상 · 임시 서명",
   "windows": "Windows 7 이상 대상 · Win7 미검증",
   "trayQuestion": "Windows에서 창을 닫아도 입력을 받나요?",
