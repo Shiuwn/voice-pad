@@ -46,6 +46,7 @@ if (origin && !preview) {
 writeFileSync(dir+'../robots.txt','User-agent: *\nAllow: /\n'+(origin && !preview?'Sitemap: '+origin+'/sitemap.xml\n':''))
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
+  modules: ['@vercel/analytics'],
   devtools: {enabled:false},
   experimental: { payloadExtraction: false },
   runtimeConfig: { public: { origin, downloads, repository } },
