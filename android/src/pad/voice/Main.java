@@ -294,9 +294,15 @@ public class Main extends Activity {
             }
         }
         super.attachBaseContext(base);
+        LocaleList locales=base.getResources().getConfiguration().getLocales();
+        if(Build.VERSION.SDK_INT>=33){
+            // Android may prioritize an XML resource fallback over our TSV translations.
+            LocaleManager manager=base.getSystemService(LocaleManager.class);
+            locales=manager.getApplicationLocales();
+            if(locales.isEmpty())locales=manager.getSystemLocales();
+        }
         try{
-            Language.load(base.getResources().getConfiguration().getLocales().get(0).getLanguage(),
-                base.getAssets().open("ui.tsv"));
+            Language.load(locales.get(0).getLanguage(),base.getAssets().open("ui.tsv"));
         }catch(java.io.IOException e){throw new IllegalStateException("Missing language catalog",e);}
         loadLabels();
     }
